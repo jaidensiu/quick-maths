@@ -1,37 +1,44 @@
-import CoreGraphics
 import Foundation
 import QuickMathsKit
 
 final class SoundManager: NSObject, GameAudio {
     private let music = MusicPlayer()
-    private let tick = SoundEffect(resource: "Tick")
-    private let correct = SoundEffect(resource: "Correct")
-    private let pencil = PencilSound()
+    private let soundEffects = NativeSoundEffects()
+    private var isForeground = false
+    private var isGameAudioAllowed = false
 
     func onAppForegrounded() {
+        isForeground = true
         music.setForeground(true)
-        pencil.setForeground(true)
+        updateSoundEffects()
     }
 
     func onAppBackgrounded() {
+        isForeground = false
         music.setForeground(false)
-        pencil.setForeground(false)
+        updateSoundEffects()
     }
 
     func startMusic() {
-        pencil.setEnabled(false)
+        isGameAudioAllowed = false
+        updateSoundEffects()
         music.setAllowed(true)
     }
 
     func pauseMusic() {
         music.setAllowed(false)
-        pencil.setEnabled(true)
+        isGameAudioAllowed = true
+        updateSoundEffects()
     }
 
-    func playTick() { tick.play() }
-    func playCorrect() { correct.play() }
-    func startPencil() { pencil.start() }
-    func updatePencilSpeed(speedPxPerMs: Float) { pencil.updateSpeed(pxPerMs: CGFloat(speedPxPerMs)) }
-    func mutePencil() { pencil.mute() }
-    func stopPencil() { pencil.stop() }
+    func playTick() { soundEffects.playTick() }
+    func playCorrect() { soundEffects.playCorrect() }
+    func startPencil() { soundEffects.startPencil() }
+    func updatePencilSpeed(speedPxPerMs: Float) { soundEffects.updatePencilSpeed(speedPxPerMs: speedPxPerMs) }
+    func mutePencil() { soundEffects.mutePencil() }
+    func stopPencil() { soundEffects.stopPencil() }
+
+    private func updateSoundEffects() {
+        soundEffects.setActive(active: isForeground && isGameAudioAllowed)
+    }
 }

@@ -66,12 +66,11 @@ android {
 
     buildFeatures {
         compose = true
-        prefab = true
     }
 
     externalNativeBuild {
         cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
+            path = rootProject.file("core/CMakeLists.txt")
         }
     }
 }
@@ -94,7 +93,6 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.mlkit.digital.ink.recognition)
-    implementation(libs.oboe)
     ksp(libs.hilt.compiler)
     baselineProfile(project(":baselineprofile"))
     debugImplementation(libs.androidx.compose.ui.tooling)
