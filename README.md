@@ -2,6 +2,43 @@
 
 Release on the Google Play Store is coming soon... But feel free to join my closed testing group [here](https://groups.google.com/g/quick-maths-closed-testers) and test it out!
 
+## Architecture
+
+```mermaid
+flowchart TD
+    accTitle: Quick Maths architecture
+    accDescr: Android and iOS host shared Compose screens. Native ink views send strokes to shared gameplay, which calls on-device handwriting recognition. The platforms play sound effects through one C++ miniaudio engine and use their own music players.
+
+    android["Android app"] --> screens
+    ios["iOS app"] --> screens
+
+    subgraph ui [":shared:ui"]
+        screens["Compose Multiplatform screens and navigation"]
+        screens --> androidInk["Android ink view (Jetpack Ink)"]
+        screens --> iosInk["iOS ink view (UIKit and Core Animation)"]
+    end
+
+    subgraph common [":shared:common"]
+        gameplay["Game rules, timer, and ViewModels"]
+    end
+
+    subgraph kotlinCore [":shared:core"]
+        services["Kotlin platform interfaces"]
+        sfx["Shared sound effects API"]
+    end
+
+    screens --> gameplay
+    androidInk -->|Strokes| gameplay
+    iosInk -->|Strokes| gameplay
+    gameplay --> services
+    services -->|Handwriting| recognition["On-device ML Kit Digital Ink"]
+    services -->|Audio| soundManagers["Android and iOS sound managers"]
+    soundManagers -->|Music| music["Media3 ExoPlayer (Android) and AVFoundation (iOS)"]
+    soundManagers -->|Sound effects| sfx
+    sfx -->|Android JNI| audioCore["core/ (C++ and miniaudio)"]
+    sfx -->|iOS C interop| audioCore
+```
+
 ## Development
 
 - `:androidApp` is the Android application module and supplies Media3 music playback.
