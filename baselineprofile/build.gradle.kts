@@ -5,10 +5,12 @@ plugins {
 
 android {
     namespace = "com.jaidensiu.quickmaths.baselineprofile"
-    targetProjectPath = ":app"
+    targetProjectPath = ":androidApp"
 
     compileSdk {
-        version = release(version = 37)
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
     }
 
     defaultConfig {
