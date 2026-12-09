@@ -1,4 +1,5 @@
 [versions]
+circuit = "0.40.0"
 agp = "9.5.0"
 benchmark = "1.5.0"
 coreKtx = "1.19.1"
@@ -23,6 +24,9 @@ oboe = "1.11.0"
 tracing = "2.0.5"
 
 [libraries]
+junit = { module = "junit:junit", version = "4.13.2" }
+circuit-runtime-presenter = { module = "com.slack.circuit:circuit-runtime-presenter", version.ref = "circuit" }
+circuit-runtime-ui = { module = "com.slack.circuit:circuit-runtime-ui", version.ref = "circuit" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.jaidensiu.quickmaths.domain.GameMode
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import javax.inject.Inject
@@ -29,7 +30,7 @@ class BestTimeRepository @Inject constructor(
     // ViewModel is cleared right after the final answer.
     private val scope = CoroutineScope(context = SupervisorJob() + Dispatchers.IO)
 
-    val bestTimeMs: Flow<Long?> = context.gameDataStore.data
+    val bestTimes: Flow<Map<GameMode, Long?>> = context.gameDataStore.data
         .catch { error ->
             if (error is IOException) {
                 Log.w(TAG, "Failed to read best time; treating as unset", error)
@@ -38,16 +39,19 @@ class BestTimeRepository @Inject constructor(
                 throw error
             }
         }
-        .map { preferences -> preferences[BEST_TIME_KEY] }
+        .map { preferences ->
+            GameMode.entries.associateWith { preferences[longPreferencesKey(it.bestTimeKey)] }
+        }
 
     /** Persists [timeMs] if it beats the stored best. Fire-and-forget; failures are logged. */
-    fun recordTime(timeMs: Long) {
+    fun recordTime(mode: GameMode, timeMs: Long) {
+        val key = longPreferencesKey(mode.bestTimeKey)
         scope.launch {
             try {
                 context.gameDataStore.edit { preferences ->
-                    val current = preferences[BEST_TIME_KEY]
+                    val current = preferences[key]
                     if (current == null || timeMs < current) {
-                        preferences[BEST_TIME_KEY] = timeMs
+                        preferences[key] = timeMs
                     }
                 }
             } catch (error: CancellationException) {
@@ -60,6 +64,5 @@ class BestTimeRepository @Inject constructor(
 
     private companion object {
         const val TAG = "BestTimeRepository"
-        val BEST_TIME_KEY = longPreferencesKey(name = "best_time_ms")
     }
 }

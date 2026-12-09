@@ -1,5 +1,6 @@
 package com.jaidensiu.quickmaths.navigation
 
+import com.jaidensiu.quickmaths.domain.GameMode
 import kotlinx.serialization.Serializable
 
 sealed class AppRoute {
@@ -10,11 +11,11 @@ sealed class AppRoute {
     data object Settings : AppRoute()
 
     @Serializable
-    data object Countdown : AppRoute()
+    data class Countdown(val mode: GameMode = GameMode.MIXED) : AppRoute()
 
     @Serializable
-    data object Game : AppRoute()
+    data class Game(val mode: GameMode = GameMode.MIXED) : AppRoute()
 
     @Serializable
-    data class Results(val elapsedTimeMs: Long) : AppRoute()
+    data class Results(val elapsedTimeMs: Long, val mode: GameMode = GameMode.MIXED) : AppRoute()
 }

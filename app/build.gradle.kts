@@ -81,6 +81,9 @@ baselineProfile {
 }
 
 dependencies {
+    testImplementation(libs.junit)
+    implementation(libs.circuit.runtime.presenter)
+    implementation(libs.circuit.runtime.ui)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.core)

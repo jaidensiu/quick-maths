@@ -51,8 +51,8 @@ fun QuickMathsNavHost(onMusicAllowedChanged: (Boolean) -> Unit) {
     ) {
         composable<AppRoute.Start> {
             StartScreen(
-                onStartGame = dropUnlessResumed {
-                    navController.navigate(route = AppRoute.Countdown)
+                onStartGame = { mode ->
+                    navController.navigate(route = AppRoute.Countdown(mode))
                 },
                 onOpenSettings = dropUnlessResumed {
                     navController.navigate(route = AppRoute.Settings)
@@ -62,20 +62,22 @@ fun QuickMathsNavHost(onMusicAllowedChanged: (Boolean) -> Unit) {
         composable<AppRoute.Settings> {
             SettingsScreen(onBack = dropUnlessResumed { navController.popBackStack() })
         }
-        composable<AppRoute.Countdown> {
+        composable<AppRoute.Countdown> { entry ->
+            val mode = entry.toRoute<AppRoute.Countdown>().mode
             CountdownScreen(
                 onCountdownFinished = {
-                    navController.navigate(route = AppRoute.Game) {
+                    navController.navigate(route = AppRoute.Game(mode)) {
                         popUpTo<AppRoute.Countdown> { inclusive = true }
                     }
                 },
             )
         }
-        composable<AppRoute.Game> {
+        composable<AppRoute.Game> { entry ->
+            val mode = entry.toRoute<AppRoute.Game>().mode
             GameScreen(
                 onGameFinished = { elapsedTimeMs ->
                     navController.navigate(
-                        route = AppRoute.Results(elapsedTimeMs = elapsedTimeMs),
+                        route = AppRoute.Results(elapsedTimeMs, mode),
                     ) {
                         popUpTo<AppRoute.Game> { inclusive = true }
                     }
@@ -85,11 +87,12 @@ fun QuickMathsNavHost(onMusicAllowedChanged: (Boolean) -> Unit) {
         }
         composable<AppRoute.Results> { backStackEntry ->
             val route = backStackEntry.toRoute<AppRoute.Results>()
+            val mode = route.mode
             ResultsScreen(
                 elapsedTimeMs = route.elapsedTimeMs,
                 totalQuestions = TOTAL_QUESTIONS,
                 onPlayAgain = dropUnlessResumed {
-                    navController.navigate(route = AppRoute.Countdown) {
+                    navController.navigate(route = AppRoute.Countdown(mode)) {
                         popUpTo<AppRoute.Results> { inclusive = true }
                     }
                 },

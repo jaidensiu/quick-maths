@@ -3,12 +3,15 @@ package com.jaidensiu.quickmaths.ui.game
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.unit.IntSize
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.jaidensiu.quickmaths.data.audio.SoundManager
 import com.jaidensiu.quickmaths.data.handwriting.NumberRecognizer
 import com.jaidensiu.quickmaths.data.prefs.BestTimeRepository
 import com.jaidensiu.quickmaths.domain.MathQuestion
+import com.jaidensiu.quickmaths.navigation.AppRoute
 import com.jaidensiu.quickmaths.ui.components.HandwritingStroke
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -23,11 +26,13 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class GameViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val recognizer: NumberRecognizer,
     private val bestTimeRepository: BestTimeRepository,
     private val soundManager: SoundManager,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(value = GameState(question = MathQuestion.random()))
+    private val mode = savedStateHandle.toRoute<AppRoute.Game>().mode
+    private val _state = MutableStateFlow(value = GameState(question = MathQuestion.random(mode)))
     val state: StateFlow<GameState> = _state.asStateFlow()
 
     private val startTimeMs = SystemClock.elapsedRealtime()
@@ -155,7 +160,7 @@ class GameViewModel @Inject constructor(
                 )
             } else {
                 current.copy(
-                    question = MathQuestion.random(),
+                    question = MathQuestion.random(mode),
                     questionNumber = current.questionNumber + 1,
                     recognizedText = "",
                     strokes = emptyList(),
@@ -164,7 +169,7 @@ class GameViewModel @Inject constructor(
         }
         val finished = _state.value
         if (finished.isFinished) {
-            bestTimeRepository.recordTime(timeMs = finished.elapsedTimeMs)
+            bestTimeRepository.recordTime(mode, timeMs = finished.elapsedTimeMs)
         } else {
             soundManager.playCorrect()
         }

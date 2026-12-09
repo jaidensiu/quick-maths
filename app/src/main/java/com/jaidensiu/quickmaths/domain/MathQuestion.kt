@@ -12,10 +12,8 @@ data class MathQuestion(val left: Int, val right: Int, val operation: Operation)
     val text: String = "$left ${operation.symbol} $right ="
 
     companion object {
-        fun random(): MathQuestion {
-            val random = Random.Default
-
-            return when (Operation.entries.random(random)) {
+        fun random(mode: GameMode, random: Random = Random.Default): MathQuestion {
+            return when (mode.operation ?: Operation.entries.random(random)) {
                 Operation.ADDITION -> {
                     MathQuestion(
                         left = random.nextInt(from = 1, until = 10),

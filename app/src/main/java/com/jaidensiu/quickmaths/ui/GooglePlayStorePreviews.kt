@@ -97,10 +97,8 @@ private fun PreviewStart() {
             state = StartState(
                 modelStatus = ModelStatus.READY,
                 bestTimeMs = SAMPLE_TIME_MS,
+                eventSink = {},
             ),
-            onStartGame = {},
-            onOpenSettings = {},
-            onRetry = {},
         )
     }
 }
