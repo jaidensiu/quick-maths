@@ -1,0 +1,13 @@
+#!/bin/sh
+# Managed by Quick Maths from scripts/pre-commit.
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+if git diff --cached --quiet --diff-filter=ACMRT -- '*.kt' '*.kts'; then
+    exit 0
+else
+    status=$?
+    [ "$status" -eq 1 ] || exit "$status"
+fi
+
+exec ./gradlew ktlintCheck -q

@@ -35,7 +35,8 @@ class StartViewModel @Inject constructor(
 
                     // ML Kit's download task doesn't fail when the network drops;
                     // it silently waits, so surface the offline state ourselves.
-                    !online && _modelStatus.value == ModelStatus.LOADING &&
+                    !online &&
+                        _modelStatus.value == ModelStatus.LOADING &&
                         !recognizer.isModelDownloaded() ->
                         _modelStatus.value = ModelStatus.OFFLINE
                 }

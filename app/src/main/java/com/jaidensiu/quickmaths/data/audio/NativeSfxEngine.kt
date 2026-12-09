@@ -9,12 +9,13 @@ class NativeSfxEngine @Inject constructor() {
     val isAvailable: Boolean get() = isLibraryLoaded
 
     fun init(defaultSampleRate: Int, defaultFramesPerBurst: Int): Boolean {
-        return isLibraryLoaded && try {
-            nativeInit(defaultSampleRate, defaultFramesPerBurst)
-        } catch (error: UnsatisfiedLinkError) {
-            Log.w(TAG, "Native SFX symbols failed to resolve; SFX disabled", error)
-            false
-        }
+        return isLibraryLoaded &&
+            try {
+                nativeInit(defaultSampleRate, defaultFramesPerBurst)
+            } catch (error: UnsatisfiedLinkError) {
+                Log.w(TAG, "Native SFX symbols failed to resolve; SFX disabled", error)
+                false
+            }
     }
 
     fun loadSample(sampleId: Int, monoFrames: FloatArray, sampleRate: Int): Boolean =

@@ -6,7 +6,6 @@ import com.jaidensiu.quickmaths.data.prefs.ThemeRepository
 import com.jaidensiu.quickmaths.domain.ThemePreference
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 @HiltViewModel
