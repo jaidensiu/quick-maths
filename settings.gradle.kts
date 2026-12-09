@@ -21,8 +21,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Quick Maths"
-include(":androidApp")
+include(":app")
 include(":baselineprofile")
-include(":shared:ui")
-include(":shared:common")
-include(":shared:core")

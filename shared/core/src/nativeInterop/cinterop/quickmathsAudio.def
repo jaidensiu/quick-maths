@@ -1,5 +1,0 @@
-headers = quickmaths_audio.h
-headerFilter = quickmaths_audio.h
-package = com.jaidensiu.quickmaths.audio.cinterop
-staticLibraries = libquickmaths_audio.a
-linkerOpts = -lc++ -framework AVFoundation -framework AudioToolbox -framework CoreAudio -framework CoreFoundation -framework Foundation
